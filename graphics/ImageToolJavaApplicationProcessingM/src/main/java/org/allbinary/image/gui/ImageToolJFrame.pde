@@ -1,0 +1,569 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package org.allbinary.image.gui;
+
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.Arrays;
+import java.util.Comparator;
+import javax.imageio.ImageIO;
+import org.allbinary.gui.dialog.FileJDialog;
+import org.allbinary.gui.dialog.FileJDialogListenerInterface;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.media.image.ImageProcessorInput;
+import org.allbinary.media.image.ImageProcessorInputCompositeInterface;
+import org.allbinary.media.image.analysis.ColorRange;
+import org.allbinary.media.image.analysis.ColorRangeInterface;
+import org.allbinary.media.image.analysis.ImageAnalysis;
+import org.allbinary.media.image.analysis.ImageAnalysisResults;
+import org.allbinary.string.CommonPhoneStrings;
+import org.allbinary.string.CommonStrings;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.WindowConstants;
+
+public class ImageToolJFrame extends JFrame implements FileJDialogListenerInterface {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private final CommonStrings commonStrings = CommonStrings.getInstance();
+
+    private static ImageProcessorInputCompositeInterface imageProcessorInputCompositeInterface;
+
+    private FileJDialog fileJDialog;
+
+    private ImageProcessorInput imageProcessorInput;
+
+    public ImageToolJFrame() throws Exception {
+        this.initComponents();
+        final CommonPhoneStrings commonPhoneStrings = CommonPhoneStrings.getInstance();
+        //this.jPanel1.setLayout(new java.awt.FlowLayout());
+        this.setSize(640, 480);
+        this.getMaxRedJTextField().setText("255");
+        this.getMaxGreenJTextField().setText("255");
+        this.getMaxBlueJTextField().setText("255");
+        this.getMinRedJTextField().setText(commonPhoneStrings.ZERO);
+        this.getMinGreenJTextField().setText(commonPhoneStrings.ZERO);
+        this.getMinBlueJTextField().setText(commonPhoneStrings.ZERO);
+        this.fileJDialog = new FileJDialog();
+        this.fileJDialog.addFinishedListener(this);
+    }
+
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        analysisActionJDialog = new JDialog();
+        this.titleJLabel = new JLabel();
+        this.colorRangeJLabel = new JLabel();
+        this.redJLabel = new JLabel();
+        this.minJLabel = new JLabel();
+        this.maxJLabel = new JLabel();
+        this.greenJLabel = new JLabel();
+        this.blueJLabel = new JLabel();
+        this.minRedJTextField = new JTextField();
+        this.maxRedJTextField = new JTextField();
+        this.maxGreenJTextField = new JTextField();
+        this.minBlueJTextField = new JTextField();
+        this.maxBlueJTextField = new JTextField();
+        this.okJButton = new JButton();
+        this.minGreenJTextField = new JTextField();
+        this.jPanel1 = new JPanel();
+        this.mainJMenuBar = new JMenuBar();
+        this.fileJMenu = new JMenu();
+        this.openImageJMenuItem = new JMenuItem();
+        this.processingJMenu = new JMenu();
+        this.analyzeJMenuItem = new JMenuItem();
+        this.generateSpriteSplitterMenuItem = new JMenuItem();
+        this.generateRotationMenuItem = new JMenuItem();
+        this.generateMirrorSpriteMenuItem = new JMenuItem();
+        this.generateRotationSpriteJMenuItem = new JMenuItem();
+        this.createStripImageJMenuItem = new JMenuItem();
+        this.mirrorJMenuItem = new JMenuItem();
+        this.scaleImagesJMenuItem = new JMenuItem();
+        this.canvasImagesJMenuItem = new JMenuItem();
+        this.createIconImagesJMenuItem = new JMenuItem();
+        this.analysisActionJDialog.setMinimumSize(new Dimension(350, 250));
+        this.titleJLabel.setText("              Color At Action Options            ");
+        this.colorRangeJLabel.setText("Color Range");
+        this.redJLabel.setText("Red:");
+        this.minJLabel.setText("Minimum");
+        this.maxJLabel.setText("Maximum");
+        this.greenJLabel.setText("Green:");
+        this.blueJLabel.setText("Blue:");
+        this.okJButton.setText("OK");
+        this.okJButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    okJButtonActionPerformed(evt);
+                }
+
+            });
+        org.jdesktop.layout.GroupLayout analysisActionJDialogLayout = new org.jdesktop.layout.GroupLayout(this.analysisActionJDialog.getContentPane());
+        this.analysisActionJDialog.getContentPane().setLayout(analysisActionJDialogLayout);
+        analysisActionJDialogLayout.setHorizontalGroup(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().addContainerGap().add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(blueJLabel).add(greenJLabel).add(redJLabel).add(colorRangeJLabel)).add(29, 29, 29).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(org.jdesktop.layout.GroupLayout.TRAILING, minJLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false).add(org.jdesktop.layout.GroupLayout.LEADING, minBlueJTextField).add(org.jdesktop.layout.GroupLayout.LEADING, minGreenJTextField).add(org.jdesktop.layout.GroupLayout.LEADING, minRedJTextField, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE).add(org.jdesktop.layout.GroupLayout.LEADING, okJButton))).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING).add(org.jdesktop.layout.GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false).add(org.jdesktop.layout.GroupLayout.LEADING, maxRedJTextField).add(org.jdesktop.layout.GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup().add(1, 1, 1).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(maxBlueJTextField).add(maxGreenJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 43, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 17, Short.MAX_VALUE)).add(org.jdesktop.layout.GroupLayout.LEADING, maxJLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 61, Short.MAX_VALUE)).addContainerGap()).add(org.jdesktop.layout.GroupLayout.TRAILING, analysisActionJDialogLayout.createSequentialGroup().add(titleJLabel).add(25, 25, 25)))));
+        analysisActionJDialogLayout.setVerticalGroup(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(titleJLabel).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(minJLabel).add(colorRangeJLabel).add(maxJLabel)).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING).add(redJLabel).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(minRedJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(maxRedJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING).add(greenJLabel).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(minGreenJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(maxGreenJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING).add(blueJLabel).add(analysisActionJDialogLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(minBlueJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(maxBlueJTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))).add(16, 16, 16).add(okJButton).addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new GridLayout(1, 0));
+        this.jPanel1.setLayout(new GridLayout(1, 0));
+        getContentPane().add(this.jPanel1);
+        this.fileJMenu.setText("File");
+        this.fileJMenu.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    fileJMenuActionPerformed(evt);
+                }
+
+            });
+        this.openImageJMenuItem.setText("Open");
+        this.openImageJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    openImageJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.fileJMenu.add(this.openImageJMenuItem);
+        this.mainJMenuBar.add(this.fileJMenu);
+        this.processingJMenu.setText("Processing");
+        this.processingJMenu.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    processingJMenuActionPerformed(evt);
+                }
+
+            });
+        this.analyzeJMenuItem.setText("Image Analyze");
+        this.analyzeJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    analyzeJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.analyzeJMenuItem);
+        this.generateMirrorSpriteMenuItem.setText("Mirror Sprite Generator");
+        this.generateMirrorSpriteMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    generateMirrorSpriteMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.generateMirrorSpriteMenuItem);
+        this.generateRotationSpriteJMenuItem.setText("Rotation Sprite Generator");
+        this.generateRotationSpriteJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    generateRotationSpriteJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.generateRotationSpriteJMenuItem);
+        this.generateSpriteSplitterMenuItem.setText("Sprite Splitter Generator");
+        this.generateSpriteSplitterMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    generateSpriteSplitterMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.generateSpriteSplitterMenuItem);
+        this.generateRotationMenuItem.setText("Rotate Image Generator");
+        this.generateRotationMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    generateRotationMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.generateRotationMenuItem);
+        this.createStripImageJMenuItem.setText("Multi Image Unifier");
+        this.createStripImageJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    createStripImageJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.createStripImageJMenuItem);
+        this.mirrorJMenuItem.setText("Mirror Image(s)");
+        this.mirrorJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    mirrorJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.mirrorJMenuItem);
+        this.scaleImagesJMenuItem.setText("Scale Image(s)");
+        this.scaleImagesJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    scaleImagesJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.scaleImagesJMenuItem);
+        this.canvasImagesJMenuItem.setText("Canvas Image(s)");
+        this.canvasImagesJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    canvasImagesJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.canvasImagesJMenuItem);
+        this.createIconImagesJMenuItem.setText("Create Icon Image(s)");
+        this.createIconImagesJMenuItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    createIconsJMenuItemActionPerformed(evt);
+                }
+
+            });
+        this.processingJMenu.add(this.createIconImagesJMenuItem);
+        this.mainJMenuBar.add(this.processingJMenu);
+        setJMenuBar(this.mainJMenuBar);
+        pack();
+    }
+
+    // </editor-fold>//GEN-END:initComponents
+    private void createStripImageJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_createStripImageJMenuItemActionPerformed
+        try {
+            ImageUnifierJPanel imageUnifierJPanel = new ImageUnifierJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(imageUnifierJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = imageUnifierJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "createStripImageJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_createStripImageJMenuItemActionPerformed
+    private void okJButtonActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_okJButtonActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "okJButtonActionPerformed");
+            final ImageAnalysisResults[] imageAnalysisResultsArray = ImageAnalysis.getInstance().process(this.imageProcessorInput.getBufferedImageArray(), this.getColorRangeInterface());
+            this.jPanel1.removeAll();
+            this.jPanel1.add(new ImageAnalysisResultsJPanel(imageAnalysisResultsArray));
+            this.jPanel1.updateUI();
+            this.analysisActionJDialog.setVisible(false);
+            ImageToolJFrame.imageProcessorInputCompositeInterface = null;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "okJButtonActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_okJButtonActionPerformed
+    private void processingJMenuActionPerformed(ActionEvent evt) {
+    }
+
+    //GEN-LAST:event_processingJMenuActionPerformed
+    private void openImageJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_openImageJMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "openImageJMenuItemActionPerformed");
+            this.fileJDialog.setVisible(true);
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "openImageJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_openImageJMenuItemActionPerformed
+    public void onFiles(File[] files) {
+        try {
+            this.logUtil.putF("Reading " + files.length + " files.", this, "onFiles");
+            Arrays.sort(files, new Comparator<File>() {
+                    @Override
+                    public int compare(final File file1, final File file2) {
+                        final int fileNameIndexValue1 = extractIndexNumberIfAnyFromFileName(file1.getName());
+                        final int fileNameIndexValue2 = extractIndexNumberIfAnyFromFileName(file2.getName());
+                        return fileNameIndexValue1 - fileNameIndexValue2;
+                    }
+
+                    private int extractIndexNumberIfAnyFromFileName(final String name) {
+                        int i = 0;
+                        try {
+                            final int start = name.lastIndexOf('_') + 1;
+                            final int end = name.lastIndexOf('.');
+                            final String number = name.substring(start, end);
+                            i = Integer.parseInt(number);
+                        } catch (Exception e) {
+                            i = 0;
+                        }
+                        return i;
+                    }
+
+                });
+            final BufferedImage[] bufferedImageArray = new BufferedImage[files.length];
+            for (int index = 0; index < files.length; index++) {
+                bufferedImageArray[index] = ImageIO.read(files[index]);
+                if (bufferedImageArray[index] == null) {
+                    throw new Exception("Unable to read file: " + files[index].getPath());
+                }
+            }
+            this.imageProcessorInput = new ImageProcessorInput(files, bufferedImageArray);
+            this.fileJDialog.setVisible(false);
+            if (ImageToolJFrame.imageProcessorInputCompositeInterface != null) {
+                ImageToolJFrame.imageProcessorInputCompositeInterface.setImageProcessorInput(this.imageProcessorInput);
+            }
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onFiles", e);
+        }
+    }
+
+    private void fileJMenuActionPerformed(ActionEvent evt) {
+    }
+
+    //GEN-LAST:event_fileJMenuActionPerformed
+    private void analyzeJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_analyzeJMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "analyzeJMenuItemActionPerformed");
+            this.analysisActionJDialog.setVisible(true);
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "analyzeJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_analyzeJMenuItemActionPerformed
+    private void generateRotationSpriteJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_generateRotationSpriteJMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "generateRotationSpriteJMenuItemActionPerformed");
+            RotationSpriteImageJPanel spriteImageJPanel = new RotationSpriteImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(spriteImageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = spriteImageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateRotationSpriteJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_generateRotationSpriteJMenuItemActionPerformed
+    private void generateSpriteSplitterMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_generateRotationMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "generateRotationSpriteJMenuItemActionPerformed");
+            SpriteSplitterImageJPanel imageJPanel = new SpriteSplitterImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(imageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = imageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateRotationMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_generateRotationMenuItemActionPerformed
+    private void generateRotationMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_generateRotationMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "generateRotationSpriteJMenuItemActionPerformed");
+            RotationImageJPanel rotationImageJPanel = new RotationImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(rotationImageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = rotationImageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateRotationMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_generateRotationMenuItemActionPerformed
+    private void scaleImagesJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-FIRST:event_scaleImagesJMenuItemActionPerformed
+        try {
+            this.logUtil.putF(this.commonStrings.START, this, "scaleImagesJMenuItemActionPerformed");
+            final ResizeImageJPanel resizeImageJPanel = new ResizeImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(resizeImageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = resizeImageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "scaleImagesJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_scaleImagesJMenuItemActionPerformed
+    private void createIconsJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-FIRST:event_createIconsJMenuItemActionPerformed
+        try {
+            this.logUtil.putF(this.commonStrings.START, this, "createIconsJMenuItemActionPerformed");
+            final CreateIconImagesJPanel createIconImagesJPanel = new CreateIconImagesJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(createIconImagesJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = createIconImagesJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "scaleImagesJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:createIconsJMenuItemActionPerformed
+    private void canvasImagesJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-FIRST:event_scaleImagesJMenuItemActionPerformed
+        try {
+            this.logUtil.putF(this.commonStrings.START, this, "canvasImagesJMenuItemActionPerformed");
+            final CanvasImageJPanel resizeImageJPanel = new CanvasImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(resizeImageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = resizeImageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "scaleImagesJMenuItemActionPerformed", e);
+        }
+    }
+
+    private void generateMirrorSpriteMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-FIRST:event_generateMirrorSpriteMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "generateMirrorSpriteJMenuItemActionPerformed");
+            MirrorSpriteImageJPanel spriteImageJPanel = new MirrorSpriteImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(spriteImageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = spriteImageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateMirrorSpriteJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_generateMirrorSpriteMenuItemActionPerformed
+    private void mirrorJMenuItemActionPerformed(ActionEvent evt) {
+        //GEN-FIRST:event_mirrorJMenuItemActionPerformed
+        try {
+            this.logUtil.putF("Starting", this, "generateMirrorJMenuItemActionPerformed");
+            MirrorImageJPanel mirrorImageJPanel = new MirrorImageJPanel(this.imageProcessorInput);
+            this.jPanel1.removeAll();
+            this.jPanel1.add(mirrorImageJPanel);
+            this.jPanel1.updateUI();
+            ImageToolJFrame.imageProcessorInputCompositeInterface = mirrorImageJPanel;
+        } catch (Exception e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateMirrorJMenuItemActionPerformed", e);
+        }
+    }
+
+    //GEN-LAST:event_mirrorJMenuItemActionPerformed
+    private ColorRangeInterface getColorRangeInterface() {
+        ColorRangeInterface colorRangeInterface = ((ColorRangeInterface) new ColorRange());
+        colorRangeInterface.setMinRed(new Integer(this.getMinRedJTextField().getText()).intValue());
+        colorRangeInterface.setMaxRed(new Integer(this.getMaxRedJTextField().getText()).intValue());
+        colorRangeInterface.setMinGreen(new Integer(this.getMinGreenJTextField().getText()).intValue());
+        colorRangeInterface.setMaxGreen(new Integer(this.getMaxGreenJTextField().getText()).intValue());
+        colorRangeInterface.setMinBlue(new Integer(this.getMinBlueJTextField().getText()).intValue());
+        colorRangeInterface.setMaxBlue(new Integer(this.getMaxBlueJTextField().getText()).intValue());
+        return colorRangeInterface;
+    }
+
+    public JTextField getMaxBlueJTextField() {
+        return this.maxBlueJTextField;
+    }
+
+    public void setMaxBlueJTextField(JTextField maxBlueJTextField) {
+        this.maxBlueJTextField = this.maxBlueJTextField;
+    }
+
+    public JTextField getMaxGreenJTextField() {
+        return this.maxGreenJTextField;
+    }
+
+    public void setMaxGreenJTextField(JTextField maxGreenJTextField) {
+        this.maxGreenJTextField = this.maxGreenJTextField;
+    }
+
+    public JTextField getMaxRedJTextField() {
+        return this.maxRedJTextField;
+    }
+
+    public void setMaxRedJTextField(JTextField maxRedJTextField) {
+        this.maxRedJTextField = this.maxRedJTextField;
+    }
+
+    public JTextField getMinBlueJTextField() {
+        return this.minBlueJTextField;
+    }
+
+    public void setMinBlueJTextField(JTextField minBlueJTextField) {
+        this.minBlueJTextField = this.minBlueJTextField;
+    }
+
+    public JTextField getMinGreenJTextField() {
+        return this.minGreenJTextField;
+    }
+
+    public void setMinGreenJTextField(JTextField minGreenJTextField) {
+        this.minGreenJTextField = this.minGreenJTextField;
+    }
+
+    public JTextField getMinRedJTextField() {
+        return this.minRedJTextField;
+    }
+
+    public void setMinRedJTextField(JTextField minRedJTextField) {
+        this.minRedJTextField = this.minRedJTextField;
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private JDialog analysisActionJDialog;
+
+    private JMenuItem analyzeJMenuItem;
+
+    private JLabel blueJLabel;
+
+    private JLabel colorRangeJLabel;
+
+    private JMenuItem createStripImageJMenuItem;
+
+    private JMenu fileJMenu;
+
+    private JMenuItem generateSpriteSplitterMenuItem;
+
+    private JMenuItem generateRotationMenuItem;
+
+    private JMenuItem generateMirrorSpriteMenuItem;
+
+    private JMenuItem generateRotationSpriteJMenuItem;
+
+    private JLabel greenJLabel;
+
+    private JPanel jPanel1;
+
+    private JMenuBar mainJMenuBar;
+
+    private JTextField maxBlueJTextField;
+
+    private JTextField maxGreenJTextField;
+
+    private JLabel maxJLabel;
+
+    private JTextField maxRedJTextField;
+
+    private JTextField minBlueJTextField;
+
+    private JTextField minGreenJTextField;
+
+    private JLabel minJLabel;
+
+    private JTextField minRedJTextField;
+
+    private JMenuItem mirrorJMenuItem;
+
+    private JButton okJButton;
+
+    private JMenuItem openImageJMenuItem;
+
+    private JMenu processingJMenu;
+
+    private JLabel redJLabel;
+
+    private JMenuItem scaleImagesJMenuItem;
+
+    private JMenuItem canvasImagesJMenuItem;
+
+    private JMenuItem createIconImagesJMenuItem;
+
+    private JLabel titleJLabel;
+
+}
+
+

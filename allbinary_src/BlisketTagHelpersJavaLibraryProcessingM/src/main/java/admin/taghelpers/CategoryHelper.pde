@@ -1,0 +1,91 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package admin.taghelpers;
+
+import java.util.HashMap;
+import javax.servlet.jsp.PageContext;
+import org.allbinary.business.installer.Portion;
+import org.allbinary.data.tables.category.CategoryEntityFactory;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.sql.AbSqlTableUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+
+public class CategoryHelper extends BasicTable {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private final Portion portion;
+
+    public CategoryHelper(HashMap hashMap, PageContext pageContext) {
+        this.portion = new Portion(hashMap);
+    }
+
+    public String drop() {
+        try {
+            String success = CategoryEntityFactory.getInstance().getCategoryEntityInstance().dropTable();
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
+                this.logUtil.putF(success, this, this.commonStrings.DROP);
+            }
+            return success;
+        } catch (Exception e) {
+            String error = "Failed to drop Category table";
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
+            }
+            return error;
+        }
+    }
+
+    public String create() {
+        try {
+            String success = CategoryEntityFactory.getInstance().getCategoryEntityInstance().createTable();
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
+                this.logUtil.putF(success, this, "create()");
+            }
+            return success;
+        } catch (Exception e) {
+            String error = "Failed to create new Category table";
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e);
+            }
+            return error;
+        }
+    }
+
+    public String restore() {
+        try {
+            final String success = "Restore Successful";
+            final String result = AbSqlTableUtil.getInstance().restoreTable(CategoryEntityFactory.getInstance().getCategoryEntityInstance(), this.portion);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
+                this.logUtil.putF(success, this, "restore()");
+            }
+            return result;
+        } catch (Exception e) {
+            String error = "Failed to restore backup";
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e);
+            }
+            return error;
+        }
+    }
+
+    public String backup() {
+        try {
+            final String success = "Restore Successful";
+            final String result = AbSqlTableUtil.getInstance().backupTable(CategoryEntityFactory.getInstance().getCategoryEntityInstance());
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
+                this.logUtil.putF(success, this, "backup()");
+            }
+            return result;
+        } catch (Exception e) {
+            String error = "Failed to make backup";
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e);
+            }
+            return error;
+        }
+    }
+
+}
+
+

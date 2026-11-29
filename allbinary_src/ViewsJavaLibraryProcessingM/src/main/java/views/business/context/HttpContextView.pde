@@ -1,0 +1,44 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package views.business.context;
+
+import org.allbinary.data.tree.dom.document.XmlDocumentHelper;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.visual.transform.ContextTransformer;
+import org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory;
+import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
+import org.allbinary.string.CommonStrings;
+import views.HttpComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+
+public class HttpContextView extends HttpComponentView {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    protected final CommonStrings commonStrings = CommonStrings.getInstance();
+
+    public HttpContextView(TransformInfoInterface transformInfoInterface) throws Exception {
+        super(transformInfoInterface);
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
+        }
+        this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()));
+    }
+
+    public String view() throws Exception {
+        try {
+            this.toXmlDoc();
+            String success = XmlDocumentHelper.toString(this.getDoc());
+            String result = new ContextTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success);
+            return result;
+        } catch (Exception e) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view", e);
+            }
+            throw e;
+        }
+    }
+
+}
+
+

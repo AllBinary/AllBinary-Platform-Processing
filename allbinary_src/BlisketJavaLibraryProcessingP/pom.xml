@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPProcessing</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPProcessing</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryProcessingP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryProcessingM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryProcessingM</module>        
+
+        <module>../data/DataTableInterfacesProcessingM</module>
+        
+        <module>../QueueJavaLibraryProcessingM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryProcessingM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryProcessingM</module>
+
+        <module>../JavaUtilLibraryProcessingM</module>
+        <module>../NullInitInfoJavaLibraryProcessingM</module>        
+        <module>../InitInfoJavaLibraryProcessingM</module>
+        <module>../PreLoaderHttpJavaLibraryProcessingM</module>
+        
+        <module>../TagsBaseJavaLibraryProcessingM</module>
+        <module>../CustomLoaderJavaLibraryProcessingM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryProcessingM</module>
+        <module>../logic/data/file/FileJavaLibraryProcessingM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryProcessingM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryProcessingM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryProcessingM</module>
+
+        <module>../VisualStyleJavaLibraryProcessingM</module>
+
+        <module>../ConfigurationJavaLibraryProcessingM</module>
+
+        <module>../VisualTransformBaseJavaLibraryProcessingM</module>
+
+        <module>../CategoryBaseJavaLibraryProcessingM</module>
+        <module>../CategoryJavaLibraryProcessingM</module>
+
+        <module>../UserJavaLibraryProcessingM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryProcessingM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryProcessingM</module>
+        <module>../PaymentGatewayJavaLibraryProcessingM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryProcessingM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryProcessingM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryProcessingM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryProcessingM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryProcessingM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryProcessingM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryProcessingM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryProcessingM</module>
+        <module>../data/EntityVisualTransformJavaLibraryProcessingM</module>
+        <module>../data/EntityUserJavaLibraryProcessingM</module>
+        <module>../data/EntityWorkflowJavaLibraryProcessingM</module>
+
+        <module>../SMTPConfigurationJavaLibraryProcessingM</module>
+        <module>../SMTPBaseJavaLibraryProcessingM</module>
+
+        <module>../VisualTransformJavaLibraryProcessingM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryProcessingM</module>
+        <module>../GatewayJavaLibraryProcessingM</module>
+        
+        <module>../WorkflowBaseJavaLibraryProcessingM</module>
+        <module>../WorkflowJavaLibraryProcessingM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryProcessingM</module>
+        <module>../BlisketPreVOJavaLibraryProcessingM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryProcessingM</module>
+
+        <module>../UserCommerceJavaLibraryProcessingM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryProcessingM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryProcessingM</module>
+        <module>../BlisketBaseJavaLibraryProcessingM</module>
+
+        <module>../logging/LoggingGAEAllProcessingM</module>
+        <module>../BlisketJavaLibraryProcessingM</module>
+        
+    </modules>
+
+</project>
+

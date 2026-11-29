@@ -1,0 +1,93 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package org.allbinary.input.automation.module.generic.configuration.profile.actions.script;
+
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import javax.swing.GroupLayout;
+import javax.swing.JPanel;
+import javax.swing.LayoutStyle;
+
+/**  *  * @author  USER  */
+public class ActionScriptItemJPanel extends JPanel {
+    /** Creates new form ActionScriptItemJPanel */
+    public ActionScriptItemJPanel() {
+        this.initComponents();
+    }
+
+    public JPanel getNewActionScriptInputJPanel() {
+        return this.newActionScriptInputJPanel;
+    }
+
+    public void setNewActionScriptInputJPanel(JPanel newActionScriptInputJPanel) {
+        this.newActionScriptInputJPanel = newActionScriptInputJPanel;
+    }
+
+    public JPanel getRemoveJPanel() {
+        return this.removeJPanel;
+    }
+
+    public void setRemoveJPanel(JPanel removeJPanel) {
+        this.removeJPanel = removeJPanel;
+    }
+
+    public JPanel getScriptItemJPanel() {
+        return this.scriptItemJPanel;
+    }
+
+    public void setScriptItemJPanel(JPanel scriptItemJPanel) {
+        this.scriptItemJPanel = scriptItemJPanel;
+    }
+
+    public JPanel getNewActionScriptConditionJPanel() {
+        return this.newActionScriptConditionJPanel;
+    }
+
+    public void setNewActionScriptConditionJPanel(JPanel newActionScriptConditionJPanel) {
+        this.newActionScriptConditionJPanel = newActionScriptConditionJPanel;
+    }
+
+    public JPanel getChildActionScriptConditionJPanel() {
+        return this.childActionScriptConditionJPanel;
+    }
+
+    public void setChildActionScriptConditionJPanel(JPanel childActionScriptConditionJPanel) {
+        this.childActionScriptConditionJPanel = childActionScriptConditionJPanel;
+    }
+
+    // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        this.newActionScriptInputJPanel = new JPanel();
+        this.childActionScriptConditionJPanel = new JPanel();
+        this.newActionScriptConditionJPanel = new JPanel();
+        this.scriptItemJPanel = new JPanel();
+        this.removeJPanel = new JPanel();
+        this.newActionScriptInputJPanel.setLayout(new GridLayout(1, 0));
+        GroupLayout childActionScriptConditionJPanelLayout = new GroupLayout(this.childActionScriptConditionJPanel);
+        this.childActionScriptConditionJPanel.setLayout(childActionScriptConditionJPanelLayout);
+        childActionScriptConditionJPanelLayout.setHorizontalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 229, Short.MAX_VALUE));
+        childActionScriptConditionJPanelLayout.setVerticalGroup(childActionScriptConditionJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 8, Short.MAX_VALUE));
+        this.newActionScriptConditionJPanel.setLayout(new GridLayout(1, 0));
+        this.scriptItemJPanel.setLayout(new GridLayout(1, 1));
+        this.removeJPanel.setLayout(new GridLayout(1, 1));
+        this.removeJPanel.setMinimumSize(new Dimension(30, 20));
+        GroupLayout layout = new GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(scriptItemJPanel, GroupLayout.PREFERRED_SIZE, 167, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(removeJPanel, GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)).addComponent(newActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(newActionScriptConditionJPanel, GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE).addComponent(childActionScriptConditionJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(scriptItemJPanel, GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE).addComponent(removeJPanel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(childActionScriptConditionJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newActionScriptConditionJPanel, GroupLayout.PREFERRED_SIZE, 28, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, 30, GroupLayout.PREFERRED_SIZE)));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private JPanel childActionScriptConditionJPanel;
+
+    private JPanel newActionScriptConditionJPanel;
+
+    private JPanel newActionScriptInputJPanel;
+
+    private JPanel removeJPanel;
+
+    private JPanel scriptItemJPanel;
+
+}
+
+

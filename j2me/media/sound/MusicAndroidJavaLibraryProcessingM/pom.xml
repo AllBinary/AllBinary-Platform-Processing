@@ -1,0 +1,230 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>MusicAndroidJavaLibraryProcessing</artifactId>
+    <packaging>jar</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>MusicAndroidJavaLibraryProcessing</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <properties>
+        <!-- Processing 4 install (Processing.exe, app/*.jar, app/resources/jdk) and the folder of ProcessingSketchCheck.java. Written by ProcessingPomUpdater. -->
+        <processing.home>C:/Program Files/Processing</processing.home>
+        <processing.check.folder>G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/processing</processing.check.folder>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LoggingJ2MEAllProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2MEJavaLibraryProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>AndroidResourceLibraryProcessing</artifactId>
+<!--
+            <artifactId>ResourceJ2MEJavaLibraryProcessing</artifactId>
+            <artifactId>PCResourceLibraryProcessing</artifactId>
+            <artifactId>AndroidResourceLibraryProcessing</artifactId>
+            <artifactId>ResourceLibraryProcessing</artifactId>
+            for HTML it is in ABDKPlaynJavaLibrary
+-->
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>AndroidUtilJavaLibraryProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>SoundJ2MELibraryProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+        
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEUtilJavaLibraryProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TimeJavaLibraryProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NotDeviceSpecificNoMediaMIDP1LibraryProcessing</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+        <!--
+        Public microemu
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+        Custom microemu
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        -->
+
+        <dependency>
+            <groupId>com.google.android</groupId>
+            <artifactId>android</artifactId>
+            <version>2.1_r1</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.android</groupId>
+            <artifactId>android</artifactId>
+            <version>2.1_r1</version>
+            <scope>provided</scope>
+            <classifier>sources</classifier>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>compile-processing-sources</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target xmlns:if="ant:if">
+                                <fileset id="processing.sources" dir="${project.basedir}/src/main/java" includes="**/*.pde" erroronmissingdir="false"/>
+                                <!-- A project without .pde files such as a resource jar has nothing to compile -->
+                                <condition property="processing.sources.available">
+                                    <resourcecount when="greater" count="0" refid="processing.sources"/>
+                                </condition>
+                                <mkdir dir="${project.build.outputDirectory}"/>
+                                <mkdir dir="${project.build.directory}/processing-check"/>
+                                <!-- Processing's preprocessor, core, and its bundled Eclipse compiler -->
+                                <path id="processing.tool.path">
+                                    <fileset dir="${processing.home}/app" includes="preprocessor-*.jar,core-4*.jar,utils-4*.jar,antlr4-runtime-*.jar,org.eclipse.jdt.core-*.jar,org.eclipse.jdt.compiler.apt-*.jar"/>
+                                </path>
+                                <path id="processing.core.path">
+                                    <fileset dir="${processing.home}/app" includes="core-4*.jar"/>
+                                </path>
+                                <pathconvert property="processing.classpath">
+                                    <path refid="maven.compile.classpath"/>
+                                    <path refid="processing.core.path"/>
+                                </pathconvert>
+                                <javac if:set="processing.sources.available" srcdir="${processing.check.folder}" includes="ProcessingSketchCheck.java" destdir="${project.build.directory}/processing-check" classpathref="processing.tool.path" release="11" includeantruntime="false" nowarn="true"/>
+                                <java if:set="processing.sources.available" classname="ProcessingSketchCheck" jvm="${processing.home}/app/resources/jdk/bin/java" fork="true" failonerror="true">
+                                    <classpath>
+                                        <pathelement location="${project.build.directory}/processing-check"/>
+                                        <path refid="processing.tool.path"/>
+                                    </classpath>
+                                    <jvmarg value="-Xss16m"/>
+                                    <arg value="${project.basedir}/src/main/java"/>
+                                    <arg value="${project.build.directory}/processing-java"/>
+                                    <arg value="${project.build.outputDirectory}"/>
+                                    <arg value="${processing.classpath}"/>
+                                </java>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
+
+
+

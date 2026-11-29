@@ -1,0 +1,39 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package org.allbinary.data.tables.user.commerce.inventory.item.groups;
+
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+
+public class BasicGroupItemsEntityFactory {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private static final BasicGroupItemsEntityFactory instance = new BasicGroupItemsEntityFactory();
+
+    /**      * @return the instance      */
+    public static BasicGroupItemsEntityFactory getInstance() {
+        return BasicGroupItemsEntityFactory.instance;
+    }
+
+    //private final String CLASSNAME = "org.allbinary.data.tables.InventoryEntity";
+    private BasicGroupItemsEntityFactory() {
+    }
+
+    public BasicGroupItemsEntity getBasicGroupItemsEntityInstance() {
+        try {
+            //return (InventoryEntityInterface) InterfaceCastProxy.newInstance(object);
+            return new BasicGroupItemsEntity();
+        } catch (Exception e) {
+            final CommonStrings commonStrings = CommonStrings.getInstance();
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
+            }
+            return null;
+        }
+    }
+
+}
+
+

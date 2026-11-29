@@ -1,0 +1,36 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package org.allbinary.logic.control.workflow;
+
+import java.lang.reflect.Method;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+
+public class StoreWorkFlowWrapper extends WorkFlowWrapper {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    public StoreWorkFlowWrapper(Object anyType) {
+        super(anyType);
+    }
+
+    public String getStoreName() throws Exception {
+        try {
+            Class helperClass = this.getWorkFlowObject().getClass();
+            Method method = helperClass.getMethod("getStoreName", null);
+            String result = ((String) method.invoke(this.getWorkFlowObject(), null));
+            return result;
+        } catch (Exception e) {
+            String error = "Reflection Exception";
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                final CommonStrings commonStrings = CommonStrings.getInstance();
+                this.logUtil.put(commonStrings.EXCEPTION, this, "getStoreName()", e);
+            }
+            throw new Exception(error);
+        }
+    }
+
+}
+
+

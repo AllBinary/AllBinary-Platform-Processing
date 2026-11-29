@@ -1,0 +1,114 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *   */
+/* Generated Code Do Not Modify */
+package org.allbinary.media.image;
+
+import org.allbinary.game.configuration.feature.Features;
+import org.allbinary.game.configuration.feature.GameFeatureFactory;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.string.CommonStrings;
+import org.eclipse.swt.SWT;
+import org.eclipse.swt.graphics.GC;
+import org.eclipse.swt.graphics.ImageData;
+import org.eclipse.swt.graphics.Image;
+
+public class ImageSwtRotationUtil {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private static final ImageSwtRotationUtil instance = new ImageSwtRotationUtil();
+
+    /**      * @return the instance      */
+    public static ImageSwtRotationUtil getInstance() {
+        return ImageSwtRotationUtil.instance;
+    }
+
+    private final CommonStrings commonStrings = CommonStrings.getInstance();
+
+    private final ImageUtil imageUtil = ImageUtil.getInstance();
+
+    //private final ImageSwtUtil imageJ2SEUtil = ImageSwtUtil.getInstance();
+    private final GameFeatureFactory gameFeatureFactory = GameFeatureFactory.getInstance();
+
+    private final Features features = Features.getInstance();
+
+    private final String NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
+
+    private ImageSwtRotationUtil() {
+    }
+
+    public Image getRotatedImage(final Image bufferedImage, final int totalAngle) {
+        if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
+            return bufferedImage;
+        }
+        //        return this.getRotatedImage(bufferedImage, copySwtImage, newGC, totalAngle);
+        return bufferedImage;
+    }
+
+    private Image getRotatedImage2(final Image bufferedImage, final Image newBufferedImage, final GC gc, final float angle) {
+        if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
+            return bufferedImage;
+        }
+        //        return newBufferedImage;
+        return bufferedImage;
+    }
+
+    public Image rotateImage(final Image originalSwtImage, final Image newSwtImage, final GC gc, final int totalAngle) {
+        //final org.eclipse.swt.graphics.Image bufferedImage
+        return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);
+    }
+
+    public Image getRotatedImageSWT(final Image bufferedImage, final Image newSwtImage, final GC gc, final int totalAngle) {
+        return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);
+    }
+
+    public Image[] getRotatedImages(final Image bufferedImage, final int numberOfFrames, final int totalAngle) {
+        final Image[] bufferedImageArray = new Image[numberOfFrames];
+        int angle;
+        final int size = bufferedImageArray.length;
+        for (int index = 0; index < size; index++) {
+            angle = (totalAngle / size) * index;
+            bufferedImageArray[index] = this.getRotatedImage(bufferedImage, angle);
+        }
+        return bufferedImageArray;
+    }
+
+    public Image createSpriteImage(final Image[] bufferedImageArray) {
+        int columns = 9;
+        int rows = 0;
+        final int size = bufferedImageArray.length;
+        if (size < columns) {
+            columns = size;
+        }
+        rows = (size / columns);
+        //Extra row for incomplete but needed row
+        if (size % columns != 0) {
+            rows++;
+        }
+        final Image firstBufferedImage = bufferedImageArray[0];
+        ImageData imageData = firstBufferedImage.getImageData();
+        final Image bufferedImage = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
+        final GC gc = new GC(bufferedImage);
+        //g.clearRect(0, 0, newBufferedImage.getWidth(), newBufferedImage.getHeight());
+        gc.setAntialias(SWT.ON);
+        gc.setInterpolation(SWT.HIGH);
+        int columnIndex = 0;
+        int rowIndex = 0;
+        Image nextBufferedImage;
+        for (int index = 0; index < size; index++) {
+            if (index / 9 != 0 && index % 9 == 0) {
+                rowIndex++;
+                columnIndex = 0;
+            }
+            nextBufferedImage = bufferedImageArray[index];
+            imageData = nextBufferedImage.getImageData();
+            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
+            columnIndex++;
+        }
+        gc.dispose();
+        return bufferedImage;
+    }
+
+}
+
+

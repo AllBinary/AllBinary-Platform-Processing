@@ -1,0 +1,148 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package org.allbinary.input.automation.module.generic.configuration.profile.actions;
+
+import org.allbinary.input.automation.actions.script.JTreeInterfaceFactory;
+import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition;
+import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition;
+import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface;
+import org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition;
+import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel;
+import org.allbinary.logic.communication.log.LogUtil;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.GroupLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.LayoutStyle;
+
+/**  *  * @author  USER  */
+public class GenericProfileActionJPanel extends JPanel {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private GenericProfileAction genericProfileAction;
+
+    private GenericProfileActionScriptJPanel genericProfileActionScriptJPanel;
+
+    /** Creates new form GenericProfileActionJPanel */
+    public GenericProfileActionJPanel() {
+        this.initComponents();
+    }
+
+    public void updateProfileActionUI() {
+        this.blankProfileActionScriptJPanel.removeAll();
+        final GenericProfileActionScriptJPanel genericProfileActionScriptJPanel = new GenericProfileActionScriptJPanel();
+        JTreeInterfaceFactory.getInstance().set(genericProfileActionScriptJPanel);
+        this.setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel);
+        this.getGenericProfileActionScriptJPanel().setGenericProfileActionScript(this.getGenericProfileAction().getGenericProfileActionScript());
+        this.getGenericProfileActionScriptJPanel().updateJTree();
+        GroupLayout layout = ((GroupLayout) this.blankProfileActionScriptJPanel.getLayout());
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+        this.logUtil.putF("Updated UI", this, "updateUI");
+    }
+
+    public GenericProfileAction getGenericProfileAction() {
+        return this.genericProfileAction;
+    }
+
+    public void setGenericProfileAction(GenericProfileAction genericProfileAction) {
+        this.genericProfileAction = genericProfileAction;
+    }
+
+    public GenericProfileActionScriptJPanel getGenericProfileActionScriptJPanel() {
+        return this.genericProfileActionScriptJPanel;
+    }
+
+    public void setGenericProfileActionScriptJPanel(GenericProfileActionScriptJPanel genericProfileActionScriptJPanel) {
+        this.genericProfileActionScriptJPanel = genericProfileActionScriptJPanel;
+    }
+
+    // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        this.genericProfileActionScriptJScrollPane = new JScrollPane();
+        this.blankProfileActionScriptJPanel = new JPanel();
+        this.ifJLabel = new JLabel();
+        this.newColorAtJButton = new JButton();
+        this.newTimeIntervalJButton = new JButton();
+        this.newAlwaysJButton = new JButton();
+        setMinimumSize(new Dimension(440, 275));
+        setPreferredSize(new Dimension(440, 275));
+        this.genericProfileActionScriptJScrollPane.setPreferredSize(new Dimension(474, 270));
+        this.blankProfileActionScriptJPanel.setMinimumSize(new Dimension(400, 200));
+        GroupLayout blankProfileActionScriptJPanelLayout = new GroupLayout(this.blankProfileActionScriptJPanel);
+        this.blankProfileActionScriptJPanel.setLayout(blankProfileActionScriptJPanelLayout);
+        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 9996, Short.MAX_VALUE));
+        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 9967, Short.MAX_VALUE));
+        this.genericProfileActionScriptJScrollPane.setViewportView(this.blankProfileActionScriptJPanel);
+        this.ifJLabel.setText("Conditions:");
+        this.newColorAtJButton.setText("Color Range At");
+        this.newColorAtJButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    newColorAtJButtonActionPerformed(evt);
+                }
+
+            });
+        this.newTimeIntervalJButton.setText("Time Interval");
+        this.newTimeIntervalJButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    newTimeIntervalJButtonActionPerformed(evt);
+                }
+
+            });
+        this.newAlwaysJButton.setText("Always On/Off");
+        this.newAlwaysJButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    newAlwaysJButtonActionPerformed(evt);
+                }
+
+            });
+        GroupLayout layout = new GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(ifJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newColorAtJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newTimeIntervalJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newAlwaysJButton).addContainerGap(61, Short.MAX_VALUE)).addComponent(genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(ifJLabel, GroupLayout.PREFERRED_SIZE, 14, GroupLayout.PREFERRED_SIZE).addComponent(newColorAtJButton).addComponent(newTimeIntervalJButton).addComponent(newAlwaysJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE)));
+    }
+
+    // </editor-fold>//GEN-END:initComponents
+    private void newTimeIntervalJButtonActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_newTimeIntervalJButtonActionPerformed
+        this.logUtil.putF("New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed");
+        this.getGenericProfileAction().getGenericProfileActionScript().addCondition(((ProfileActionScriptConditionInterface) new TimeIntervalActionScriptCondition()));
+        this.updateProfileActionUI();
+    }
+
+    //GEN-LAST:event_newTimeIntervalJButtonActionPerformed
+    private void newAlwaysJButtonActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_newAlwaysJButtonActionPerformed
+        this.logUtil.putF("New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed");
+        this.getGenericProfileAction().getGenericProfileActionScript().addCondition(((ProfileActionScriptConditionInterface) new AlwaysActionScriptCondition()));
+        this.updateProfileActionUI();
+    }
+
+    //GEN-LAST:event_newAlwaysJButtonActionPerformed
+    private void newColorAtJButtonActionPerformed(ActionEvent evt) {
+        //GEN-HEADEREND:event_newColorAtJButtonActionPerformed
+        this.logUtil.putF("New Color At Action Condition", this, "newColorAtJButtonActionPerformed");
+        this.getGenericProfileAction().getGenericProfileActionScript().addCondition(((ProfileActionScriptConditionInterface) new ColorAtActionScriptCondition()));
+        this.updateProfileActionUI();
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private JPanel blankProfileActionScriptJPanel;
+
+    private JScrollPane genericProfileActionScriptJScrollPane;
+
+    private JLabel ifJLabel;
+
+    private JButton newAlwaysJButton;
+
+    private JButton newColorAtJButton;
+
+    private JButton newTimeIntervalJButton;
+
+}
+
+

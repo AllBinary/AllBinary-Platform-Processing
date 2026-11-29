@@ -1,0 +1,179 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *  */
+/* Generated Code Do Not Modify */
+package org.allbinary.image.gui;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
+import java.io.File;
+import javax.imageio.ImageIO;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.media.image.ImageProcessorInput;
+import org.allbinary.media.image.ImageProcessorInputCompositeInterface;
+import org.allbinary.media.image.ImageStrings;
+import org.allbinary.media.image.MirrorImageUtil;
+import org.allbinary.string.CommonStrings;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JLayeredPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+
+public class MirrorImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private final CommonStrings commonStrings = CommonStrings.getInstance();
+
+    private final ImageStrings imageStrings = ImageStrings.getInstance();
+
+    private ImageProcessorInput imageProcessorInput;
+
+    private BufferedImage result;
+
+    public MirrorImageJPanel(ImageProcessorInput imageProcessorInput) throws Exception {
+        super();
+        this.logUtil.putF("Starting", this, this.commonStrings.CONSTRUCTOR);
+        this.initComponents();
+        this.imageProcessorInput = imageProcessorInput;
+    }
+
+    public void process() {
+        new Thread() {
+                public void run() {
+                    final LogUtil logUtil = LogUtil.getInstance();
+                    try {
+                        //BufferedImage generatedBufferedImageArray[];
+                        final ImageProcessorInput imageProcessorInput = MirrorImageJPanel.this.getImageProcessorInput();
+                        final BufferedImage[] bufferedImageArray = imageProcessorInput.getBufferedImageArray();
+                        for (int index = 0; index < bufferedImageArray.length; index++) {
+                            //generatedBufferedImageArray =
+                            MirrorImageJPanel.this.result = MirrorImageUtil.getInstance().getImage(bufferedImageArray[index], MirrorImageJPanel.this.verticleJCheckBox.isSelected(), MirrorImageJPanel.this.horizontalJCheckBox.isSelected());
+                            File file = imageProcessorInput.getFiles()[index];
+                            if (MirrorImageJPanel.this.writeOverOriginalJRadioButton.isSelected()) {
+                            } else if (MirrorImageJPanel.this.renameJRadioButton.isSelected()) {
+                                String filePath = file.getAbsolutePath();
+                                int extensionIndex = filePath.indexOf(imageStrings.PNG_EXTENSION);
+                                filePath = filePath.substring(0, extensionIndex) + "_mirror" + imageStrings.PNG_EXTENSION;
+                                logUtil.putF("Renamed File: " + filePath, this, commonStrings.RUN);
+                                file = new File(filePath);
+                            }
+                            boolean isWritten = ImageIO.write(((RenderedImage) MirrorImageJPanel.this.result), imageStrings.PNG, file);
+                            logUtil.putF("File: " + file + " Wrote: " + isWritten, this, commonStrings.RUN);
+                            MirrorImageJPanel.this.getParent().repaint();
+                        }
+                    } catch (Exception e) {
+                        logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
+                    }
+                }
+
+            }.start();
+    }
+
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        jLayeredPane1 = new JLayeredPane();
+        this.buttonGroup = new ButtonGroup();
+        this.jPanel1 = new JPanel() {
+                public void paint(Graphics graphics) {
+                    if (MirrorImageJPanel.this.result != null) {
+                        graphics.drawImage(MirrorImageJPanel.this.result, 0, 0, MirrorImageJPanel.this.result.getWidth(null), MirrorImageJPanel.this.result.getHeight(null), null);
+                    }
+                }
+
+            };
+        this.jPanel2 = new JPanel();
+        this.horizontalJCheckBox = new JCheckBox();
+        this.verticleJCheckBox = new JCheckBox();
+        this.generateJButton = new JButton();
+        this.renameJRadioButton = new JRadioButton();
+        this.writeOverOriginalJRadioButton = new JRadioButton();
+        this.jPanel3 = new JPanel();
+        this.jLabel2 = new JLabel();
+        org.jdesktop.layout.GroupLayout jPanel1Layout = new org.jdesktop.layout.GroupLayout(this.jPanel1);
+        this.jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 522, Short.MAX_VALUE));
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 230, Short.MAX_VALUE));
+        this.horizontalJCheckBox.setSelected(true);
+        this.horizontalJCheckBox.setText("Horizontal");
+        this.horizontalJCheckBox.setEnabled(false);
+        this.verticleJCheckBox.setText("Verticle");
+        this.verticleJCheckBox.setEnabled(false);
+        this.generateJButton.setText("Generate");
+        this.generateJButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    generateJButtonActionPerformed(evt);
+                }
+
+            });
+        this.renameJRadioButton.setText("Save As filename_mirror");
+        this.renameJRadioButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    renameJRadioButtonActionPerformed(evt);
+                }
+
+            });
+        this.writeOverOriginalJRadioButton.setText("Write Over Original");
+        org.jdesktop.layout.GroupLayout jPanel2Layout = new org.jdesktop.layout.GroupLayout(this.jPanel2);
+        this.jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel2Layout.createSequentialGroup().addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(verticleJCheckBox).addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED).add(horizontalJCheckBox).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(writeOverOriginalJRadioButton).addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED).add(renameJRadioButton).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(generateJButton).add(37, 37, 37)));
+        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel2Layout.createSequentialGroup().add(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE).add(horizontalJCheckBox).add(verticleJCheckBox).add(writeOverOriginalJRadioButton).add(renameJRadioButton).add(generateJButton)).addContainerGap()));
+        this.jLabel2.setText("Results:");
+        org.jdesktop.layout.GroupLayout jPanel3Layout = new org.jdesktop.layout.GroupLayout(this.jPanel3);
+        this.jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jPanel3Layout.createSequentialGroup().add(jLabel2).addContainerGap(433, Short.MAX_VALUE)));
+        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(jLabel2));
+        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap().add(jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addContainerGap()).add(jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(layout.createSequentialGroup().add(jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(layout.createSequentialGroup().add(jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 25, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+    }
+
+    // </editor-fold>//GEN-END:initComponents
+    private void generateJButtonActionPerformed(ActionEvent evt) {
+        //GEN-FIRST:event_generateJButtonActionPerformed
+        this.process();
+    }
+
+    //GEN-LAST:event_generateJButtonActionPerformed
+    private void renameJRadioButtonActionPerformed(ActionEvent evt) {
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private ButtonGroup buttonGroup;
+
+    private JButton generateJButton;
+
+    private JCheckBox horizontalJCheckBox;
+
+    private JLabel jLabel2;
+
+    private JLayeredPane jLayeredPane1;
+
+    private JPanel jPanel1;
+
+    private JPanel jPanel2;
+
+    private JPanel jPanel3;
+
+    private JRadioButton renameJRadioButton;
+
+    private JCheckBox verticleJCheckBox;
+
+    private JRadioButton writeOverOriginalJRadioButton;
+
+    // End of variables declaration//GEN-END:variables
+    public ImageProcessorInput getImageProcessorInput() {
+        return this.imageProcessorInput;
+    }
+
+    public void setImageProcessorInput(ImageProcessorInput imageProcessorInput) {
+        this.imageProcessorInput = imageProcessorInput;
+    }
+
+}
+
+
