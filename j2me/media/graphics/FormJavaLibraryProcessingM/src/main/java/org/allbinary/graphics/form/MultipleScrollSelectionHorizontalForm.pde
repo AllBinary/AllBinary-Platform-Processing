@@ -45,7 +45,7 @@ public class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm i
         }
     }
 
-    void fillRect(final Graphics graphics) {
+    protected void fillRect(final Graphics graphics) {
         graphics.setColor(this.backgroundColor);
         graphics.fillRect(this.x, this.y, this.rectangle.getWidth(), this.rectangle.getHeight());
     }
@@ -72,14 +72,14 @@ public class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm i
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
 
-    int paintHorizontal(final Graphics graphics, final int index, final ABCustomItem item, int dx, final int dy) throws Exception {
+    protected int paintHorizontal(final Graphics graphics, final int index, final ABCustomItem item, int dx, final int dy) throws Exception {
         int dx2 = this.paintItem(graphics, index, item, dx, dy) + this.border;
         this.paintable.paint(graphics, index, dx, dy);
         dx = dx2;
         return dx;
     }
 
-    int paintVertical(final Graphics graphics, final int index, final ABCustomItem item, final int dx, final int dy) throws Exception {
+    protected int paintVertical(final Graphics graphics, final int index, final ABCustomItem item, final int dx, final int dy) throws Exception {
         //+ border
         this.paintItem(graphics, index, item, dx, dy);
         //int dy2 = 

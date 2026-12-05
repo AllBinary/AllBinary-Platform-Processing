@@ -59,12 +59,12 @@ public class ScrollCurrentSelectionForm extends ScrollSelectionForm implements U
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
 
-    void processTempHorizontalForm() {
+    protected void processTempHorizontalForm() {
         this.dx = this.x - 30 + (this.rectangle.getWidth() >> 1);
         this.dy = this.y;
     }
 
-    void processHorizontalForm() {
+    protected void processHorizontalForm() {
         final int size = this.size();
         int totalWidth = 0;
         ABCustomItem item;
@@ -84,7 +84,7 @@ public class ScrollCurrentSelectionForm extends ScrollSelectionForm implements U
         }
     }
 
-    void processVerticalForm() {
+    protected void processVerticalForm() {
         int totalHeight = 0;
         final int size = this.size();
         ABCustomItem item2;
@@ -113,16 +113,16 @@ public class ScrollCurrentSelectionForm extends ScrollSelectionForm implements U
         }
     }
 
-    int getXTempHorizontalForm(final int index, final ABCustomItem item, int dx, final int dy) {
+    protected int getXTempHorizontalForm(final int index, final ABCustomItem item, int dx, final int dy) {
         return this.getDiffX(item);
     }
 
-    int getXHorizontalForm(final int index, final ABCustomItem item, int dx, final int dy) {
+    protected int getXHorizontalForm(final int index, final ABCustomItem item, int dx, final int dy) {
         //this.halfBorder;
         return 0;
     }
 
-    int getXVerticalForm(final int index, final ABCustomItem item, int dx, final int dy) {
+    protected int getXVerticalForm(final int index, final ABCustomItem item, int dx, final int dy) {
         return this.getDiffX(item) + this.halfBorder;
     }
 

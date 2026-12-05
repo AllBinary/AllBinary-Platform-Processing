@@ -42,7 +42,7 @@ public class ImageJ2MEScaleUtil {
             final PlaynImmutableImage originalHTMLImage = ((PlaynImmutableImage) image);
             originalPlayNImage = ((playn.core.Image) originalHTMLImage.getImage());
         }
-        final Image scaledImage = Image.createImage(width, height);
+        final Image scaledImage = Image.createImageWH(width, height);
         final PlaynMutableImage htmlImage = ((PlaynMutableImage) scaledImage);
         final CanvasImage canvasImage = ((CanvasImage) htmlImage.getImage());
         final CanvasSurface canvasSurface = htmlImage.getCanvasSurface(canvasImage);

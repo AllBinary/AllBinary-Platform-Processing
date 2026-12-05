@@ -32,6 +32,10 @@
 
         <!--
         -->
+        <!-- Processing microemulator 2.0.4 artifacts (microemu-midp-for-polyglotProcessing ...) like Groovy, C#, Lua, Python and Kotlin -->
+        <module>../working_thirdpartyprocessing/embedded/j2me/microemulator/2_0_4/microemu-cldcProcessing</module>
+        <module>../working_thirdpartyprocessing/embedded/j2me/microemulator/2_0_4/microemu-midpProcessing</module>
+        <module>../working_thirdpartyprocessing/embedded/j2me/microemulator/2_0_4/microemu-extensions/microemu-jsr-135Processing</module>
         <module>./j2me/AllBinaryBaseLibraryPOProcessingM</module>
         <module>./j2me/AllBinaryJ2MELibraryProcessingP</module>
         <module>./AllBinaryPersistenceLibraryProcessingP</module>

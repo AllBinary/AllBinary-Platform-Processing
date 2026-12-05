@@ -113,7 +113,7 @@ public class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         final int cellsPerRow6 = this.CELLS_PER_ROW * 6;
         final int cellsPerRow7 = this.CELLS_PER_ROW * 7;
         //this.logUtil.putF("textureSize: " + textureSize, this, GET_FONT_BITMAP);
-        final Image image = Image.createImage(textureSize, textureSize);
+        final Image image = Image.createImageWH(textureSize, textureSize);
         final Graphics graphics = image.getGraphics();
         graphics.setColor(basicColor.intValue());
         //this.logUtil.putF("graphics: " + graphics, this, GET_FONT_BITMAP);

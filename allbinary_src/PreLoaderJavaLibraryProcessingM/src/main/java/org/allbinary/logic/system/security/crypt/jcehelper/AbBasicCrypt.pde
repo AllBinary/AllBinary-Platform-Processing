@@ -11,7 +11,6 @@ import javax.crypto.SecretKeyFactory;
 import org.allbinary.init.crypt.jcehelper.CryptInterface;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
-import com.sun.crypto.provider.SunJCE;
 
 public class AbBasicCrypt implements CryptInterface {
     //protected final LogUtil logUtil = LogUtil.getInstance();
@@ -37,7 +36,7 @@ public class AbBasicCrypt implements CryptInterface {
 
     private void init() {
         try {
-            Provider sunJce = new SunJCE();
+            Provider sunJce = java.security.Security.getProvider("SunJCE");
             Security.addProvider(sunJce);
             KeySpec keySpec = KeySpecFactory.getInstance().getInstance(this.algorithm, this.key);
             SecretKeyFactory keyFactory = SecretKeyFactory.getInstance(this.algorithm);

@@ -5,19 +5,19 @@ package org.allbinary.globals;
 import org.allbinary.logic.string.StringUtil;
 
 public class UrlGlobalsInterface {
-    String getMainPath() throws Exception {
+    protected String getMainPath() throws Exception {
         return StringUtil.getInstance().EMPTY_STRING;
     }
 
-    String getTestHtmlPath() {
+    protected String getTestHtmlPath() {
         return StringUtil.getInstance().EMPTY_STRING;
     }
 
-    String getWebappPath() {
+    protected String getWebappPath() {
         return StringUtil.getInstance().EMPTY_STRING;
     }
 
-    boolean isTestingMode() {
+    protected boolean isTestingMode() {
         return false;
     }
 

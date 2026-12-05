@@ -114,7 +114,7 @@ public class ImageModifierUtil {
     public void copy(final Image[] imageArray, final int index, final Image image, final playn.core.Image image3) {
         try {
             //this.logUtil.put(DONE + image3.width() + ", " + image3.height(), this, HANDLE_IMAGE);
-            final Image image2 = Image.createImage(image3.width(), image3.height());
+            final Image image2 = Image.createImageWH(image3.width(), image3.height());
             final Graphics graphics = image2.getGraphics();
             graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT);
             imageArray[index] = image2;

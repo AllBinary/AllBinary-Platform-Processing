@@ -21,7 +21,7 @@ public class OpenGLBitmapFactory extends PlatformBitmapBaseFactory {
 
     public OpenGLBitmap createBitmap(int width, int height, OpenGLBitmapConfig config) {
         //return new OpenGLBitmap(Image.createRGBImage(new int[width * height], width, height, true));
-        return new OpenGLBitmap(Image.createImage(width, height));
+        return new OpenGLBitmap(Image.createImageWH(width, height));
     }
 
     public OpenGLBitmap decodeStream(InputStream inputStream) throws Exception {

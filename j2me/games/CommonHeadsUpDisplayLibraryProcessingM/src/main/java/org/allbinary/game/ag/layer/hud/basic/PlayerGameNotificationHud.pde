@@ -128,7 +128,7 @@ public class PlayerGameNotificationHud extends GameNotificationHud implements Up
         this.processor = this.setAndRemoveProcessor;
     }
 
-    void setAndRemoveProcess() throws Exception {
+    protected void setAndRemoveProcess() throws Exception {
         this.setX((this.displayInfo.getLastWidth() - this.width) >> 1);
         //
         this.point.setX(this.getX());
@@ -148,7 +148,7 @@ public class PlayerGameNotificationHud extends GameNotificationHud implements Up
         this.processor = this.nextUnremoveableProcessor;
     }
 
-    void setNextUnremoveableProcess() throws Exception {
+    protected void setNextUnremoveableProcess() throws Exception {
         final int index = this.circularIndexUtil.getIndex();
         this.setX((this.displayInfo.getLastWidth() - this.width) >> 1);
         //

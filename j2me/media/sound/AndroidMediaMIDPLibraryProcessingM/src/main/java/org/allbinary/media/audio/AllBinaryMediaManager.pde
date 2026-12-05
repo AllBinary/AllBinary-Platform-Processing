@@ -49,7 +49,7 @@ public class AllBinaryMediaManager {
         logUtil.putF(commonString.END, AllBinaryMediaManager.THIS, commonString.INIT);
     }
 
-    static void shutdown(final SoundsFactoryInterface soundsFactoryInterface) throws Exception {
+    protected static void shutdown(final SoundsFactoryInterface soundsFactoryInterface) throws Exception {
         final LogUtil logUtil = LogUtil.getInstance();
         final CommonStrings commonString = CommonStrings.getInstance();
         logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown");

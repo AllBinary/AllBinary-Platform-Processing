@@ -21,23 +21,23 @@ public class MIDPUtil {
     }
 
     public Image createImageWH(final int width, final int height) {
-        return Image.createImage(width, height);
+        return Image.createImageWH(width, height);
     }
 
     public Image createImageFromByteArray(final byte[] imageData, final int imageOffset, final int imageLength) {
-        return Image.createImage(imageData, imageOffset, imageLength);
+        return Image.createImageFromByteArray(imageData, imageOffset, imageLength);
     }
 
     public Image createImageFromInputStream(final InputStream inputStream) throws IOException {
-        return Image.createImage(inputStream);
+        return Image.createImageFromInputStream(inputStream);
     }
 
     public Player createPlayerFromInputStream(final InputStream inputStream, final String type) throws IOException, MediaException {
-        return Manager.createPlayer(inputStream, type);
+        return Manager.createPlayerFromInputStream(inputStream, type);
     }
 
     public int appendItem(final Form form, final Item item) {
-        return form.append(item);
+        return form.appendItem(item);
     }
 
 }

@@ -33,7 +33,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("isNight returns true for hours < 6")
-    void isNight_returnsTrue_for_hours_less_than_6() {
+    protected void isNight_returnsTrue_for_hours_less_than_6() {
         for (int h : new int[] {0, 1, 2, 3, 4, 5}) {
             TimeTypeUtil util = new TestableTimeTypeUtil(h);
             Assertions.assertTrue(util.isNight(), "Expected night for hour=" + h);
@@ -42,7 +42,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("isNight returns true for hours > 18")
-    void isNight_returnsTrue_for_hours_greater_than_18() {
+    protected void isNight_returnsTrue_for_hours_greater_than_18() {
         for (int h : new int[] {19, 20, 21, 22, 23}) {
             TimeTypeUtil util = new TestableTimeTypeUtil(h);
             Assertions.assertTrue(util.isNight(), "Expected night for hour=" + h);
@@ -51,7 +51,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("isNight returns false for boundary hours 6 and 18")
-    void isNight_returnsFalse_for_boundary_hours_6_and_18() {
+    protected void isNight_returnsFalse_for_boundary_hours_6_and_18() {
         for (int h : new int[] {6, 18}) {
             TimeTypeUtil util = new TestableTimeTypeUtil(h);
             Assertions.assertFalse(util.isNight(), "Expected day for boundary hour=" + h);
@@ -60,7 +60,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("getNightOrDay returns labels consistent with isNight")
-    void getNightOrDay_returns_expected_label() {
+    protected void getNightOrDay_returns_expected_label() {
         TimeTypeUtil nightUtil = new TestableTimeTypeUtil(0);
         Assertions.assertEquals(nightUtil.NIGHT, nightUtil.getNightOrDay());
         TimeTypeUtil dayUtil = new TestableTimeTypeUtil(12);
@@ -69,7 +69,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("getHourOfDay(long) converts epoch millis to local hour correctly")
-    void getHourOfDay_long_converts_epoch_to_local_hour() {
+    protected void getHourOfDay_long_converts_epoch_to_local_hour() {
         TimeTypeUtil util = new TimeTypeUtil();
         for (int h : new int[] {0, 6, 12, 18, 23}) {
             long millis = TimeTypeTest.millisForHourLocal(h);
@@ -79,7 +79,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("isNight(long) returns true for <6 and >18 hours and false otherwise")
-    void isNight_long_expected_ranges() {
+    protected void isNight_long_expected_ranges() {
         TimeTypeUtil util = new TimeTypeUtil();
         // true cases
         for (int h : new int[] {0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23}) {
@@ -95,7 +95,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("getNightOrDay(long) returns DAY/NIGHT consistent with isNight(long)")
-    void getNightOrDay_long_consistency() {
+    protected void getNightOrDay_long_consistency() {
         TimeTypeUtil util = new TimeTypeUtil();
         long nightMillis = TimeTypeTest.millisForHourLocal(0);
         long dayMillis = TimeTypeTest.millisForHourLocal(12);
@@ -105,7 +105,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("Boundary checks: 6 and 18 should be DAY for long-based API")
-    void boundaries_day_for_long_based_api() {
+    protected void boundaries_day_for_long_based_api() {
         TimeTypeUtil util = new TimeTypeUtil();
         for (int h : new int[] {6, 18}) {
             long millis = TimeTypeTest.millisForHourLocal(h);
@@ -116,7 +116,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("Public constants NIGHT and DAY are accessible and stable")
-    void constants_accessible_and_stable() {
+    protected void constants_accessible_and_stable() {
         TimeTypeUtil util = new TimeTypeUtil();
         Assertions.assertEquals("Night", util.NIGHT);
         Assertions.assertEquals("Day", util.DAY);
@@ -124,7 +124,7 @@ public class TimeTypeTest {
 
     @Test
     @DisplayName("getInstance returns the same singleton instance")
-    void getInstance_returns_same_singleton() {
+    protected void getInstance_returns_same_singleton() {
         TimeTypeUtil a = TimeTypeUtil.getInstance();
         TimeTypeUtil b = TimeTypeUtil.getInstance();
         Assertions.assertSame(a, b);

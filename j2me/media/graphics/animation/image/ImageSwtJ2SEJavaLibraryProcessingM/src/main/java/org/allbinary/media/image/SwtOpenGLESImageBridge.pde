@@ -11,23 +11,23 @@ final class SwtOpenGLESImageBridge {
     private SwtOpenGLESImageBridge() {
     }
 
-    static Image addImage(final OpenGLUtil util, final Image image) {
+    protected static Image addImage(final OpenGLUtil util, final Image image) {
         return util.addImage(image);
     }
 
-    static boolean isCustomScaling(final OpenGLESImageExclusionUtil util, final Image image) {
+    protected static boolean isCustomScaling(final OpenGLESImageExclusionUtil util, final Image image) {
         return util.isCustomScaling(image);
     }
 
-    static OpenGLESImage getOpenGLESImage(final Image image) {
+    protected static OpenGLESImage getOpenGLESImage(final Image image) {
         return ((OpenGLESImage) image);
     }
 
-    static Image getBitmapImage(final OpenGLESImage image) {
+    protected static Image getBitmapImage(final OpenGLESImage image) {
         return image.openGLBitmap.getImage();
     }
 
-    static Image asImage(final OpenGLESImage image) {
+    protected static Image asImage(final OpenGLESImage image) {
         return image;
     }
 

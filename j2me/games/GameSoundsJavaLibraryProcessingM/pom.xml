@@ -97,7 +97,7 @@
 
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135</artifactId>
+            <artifactId>microemu-jsr-135Processing</artifactId>
             <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
@@ -105,7 +105,7 @@
         Public microemu
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135</artifactId>
+            <artifactId>microemu-jsr-135Processing</artifactId>
             <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
